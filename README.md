@@ -1,6 +1,11 @@
 # Furniture Store Performance – Which branch performs best, and why?
 
-> **Answer:** Long Island City leads with 39.8% of revenue because it rings up more transactions, not because customers spend more or buy different things. Average order value is about $175 in all three branches. Weekends carry 46% of revenue, and half of all revenue comes from 19 of 80 products.
+> [!IMPORTANT]
+> **Long Island City earns the most because it handles more orders, not because its customers spend more.**
+> - **Average order value** is almost the same in all three branches: about $175.
+> - **Number of orders** explains 98% to 100% of the revenue gap between branches.
+>
+> To close the gap, the business needs more orders in the other two branches. A different product range would not do it.
 
 ![Furniture Sales Performance dashboard walkthrough](assets/furniture-store.gif)
 
@@ -8,35 +13,29 @@
 
 ## Goal
 
-Build an end-to-end Power BI report for a three-branch furniture retailer that answers five questions:
-
-- Which branch performs best, and is the gap explained by what customers buy or by how many transactions each branch handles?
-- On which days and at which hours do the stores actually trade?
-- Which products and categories generate revenue, and how concentrated is it?
-- Which products are gaining ground and which are losing it year over year?
-- Is the business growing, and does it show seasonality?
+Build a Power BI report that shows a furniture retailer **which branch performs best and why**, when customers buy, and which products bring in the revenue.
 
 ## Context
 
-The retailer has branches in Long Island City, Paramus and Red Hook. It supplied eighteen monthly transaction files (January 2025 – June 2026), a product list and a store list. The retailer is fictitious.
+- **Business:** three branches (Long Island City, Paramus and Red Hook) that sell 80 products in 9 categories, priced from $19 to $999. The retailer is fictitious.
+- **Data:** 18 monthly Excel files from January 2025 to June 2026, plus product and store lists.
+- **Size:** 50,200 orders, 53,707 units and **$8,777,145** of revenue. Each order contains one product.
 
-| Source | Rows | Notes |
+| KPI | Definition | Total |
 |---|---|---|
-| `data/transactions/*.xlsx` (18 files) | 50,200 | one row per transaction, 10:00–20:00, 7 days/week |
-| `data/Product.xlsx` | 80 | 9 categories, 33 product types, prices $19–$999 |
-| `data/Store.xlsx` | 3 | |
-| `data/Product_img.xlsx` | 80 | generated image URLs and prompts (see Approach) |
-
-Totals: **$8,777,145 revenue · 50,200 transactions · 53,707 units · AOV $174.84**. The source has no cost, promotion-flag, customer-ID or visitor-count fields.
+| **Revenue** | Unit price × quantity | $8,777,145 |
+| **Orders** | Number of unique transactions | 50,200 |
+| **Units sold** | Total quantity | 53,707 |
+| **Average order value** | Revenue ÷ orders | $174.84 |
+| **Change vs last year** | (This period − same period last year) ÷ same period last year | +7.0% revenue (first half of 2026) |
 
 ## Skills
 
-- **Data preparation:** a Power Query folder connector over 18 monthly files, with a mixed-type time column repaired on load
-- **Data modelling:** a star schema with one fact table, three dimensions and a 1:1 image table, in a 2.5 MB file
-- **DAX:** about 50 measures, including category-specific segmentation thresholds, compounded growth and guarded year-over-year comparisons
-- **Analytical reasoning:** dividing the revenue gap into volume and order value, with category mix and hourly profiles as cross-checks
-- **Dashboard design and storytelling:** three report pages, synced slicers, a custom theme and an image tooltip page
-- **Python automation:** a resumable script that generates an 80-image product set
+- **Data preparation:** combining 18 files with Power Query and repairing a mixed-type column
+- **Data modelling:** star schema in a 2.5 MB file
+- **DAX:** about 50 measures, including year-over-year, ranking and segmentation
+- **Business analysis:** finding the cause of a revenue gap and testing the alternatives
+- **Dashboard design:** three report pages with synced filters and an image tooltip
 
 ## Tech Stack
 
@@ -48,32 +47,31 @@ Totals: **$8,777,145 revenue · 50,200 transactions · 53,707 units · AOV $174.
 
 ## Results
 
-- **The revenue gap comes from transaction volume, not merchandising.** Long Island City takes 39.8% of revenue, Paramus 32.1% and Red Hook 28.0%. Average order value is $175.07, $174.36 and $175.08, category mix differs by 1.4 percentage points or less, and the hourly profiles are nearly identical. Volume explains 98% of the gap to Paramus and all of the gap to Red Hook. They are three sizes of the same shop. The data has no visitor counts, so it shows that the gap is the number of transactions, not why one branch attracts more of them.
-- **Weekends carry the business.** Saturday and Sunday make 46.3% of revenue: $26,066 per weekend day against $12,079 per weekday (2.16×). 17:00 is the peak hour in every store overall, and in 17 of the 21 store and weekday combinations.
-- **Revenue is concentrated in a fifth of the range.** 19 of 80 products make half of revenue, the top 10 make 31.9% and the bottom 20 make 8.3%. Sofas & Armchairs alone bring in $2.38M (27.1%).
-- **Growth is modest but real.** H1 2026 closed at $2,939,238 against $2,746,491 in H1 2025 (+7.0%). More transactions (+7.7%) drove it, while average order value slipped 0.6%. Monthly revenue ranges from $390,918 (Feb 2025) to $575,150 (Nov 2025).
-- **Orders are small.** 1.07 units per transaction, and 7.0% of transactions hold two units of the same product. Revenue moves with the number of transactions, not order size.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/orders-vs-value-dark.svg">
+  <img alt="Two bar charts. Orders: Long Island City 19,976, Paramus 16,168, Red Hook 14,056. Average order value: $175.07, $174.36 and $175.08." src="assets/orders-vs-value-light.svg">
+</picture>
 
-### Report pages
+- **Branches:** Long Island City earns 39.8% of revenue, Paramus 32.1% and Red Hook 28.0%. The product mix and the busy hours are almost the same in all three.
+- **Timing:** a weekend day earns $26,066, against $12,079 on a weekday. Weekends bring 46% of revenue, and 17:00 is the busiest hour in every branch.
+- **Products:** 19 of 80 products bring half of the revenue. The 20 weakest bring 8%.
+- **Growth:** revenue grew 7.0% in the first half of 2026, because orders grew 7.7%. Average order value fell 0.6%.
 
 | Executive Overview + Store & Demand | Product Intelligence (with image tooltip) |
 |---|---|
-| ![](assets/page-overview-and-store-demand.png) | ![](assets/page-product-intelligence.png) |
-
-1. **Executive Overview:** KPI cards with prior-year deltas and sparklines, monthly revenue vs LY, trend and forecast, store and category splits.
-2. **Product Intelligence:** segmentation quadrant, Pareto chart with 80% line, top 10 with rank movement, top gainers and decliners YoY, and a report-page tooltip showing the product photo beside its monthly trend.
-3. **Store & Demand:** per-store scorecards and forecast, revenue by calendar day, day × hour heat map, and top trending products with images.
-
-Slicers are synced across pages. A custom theme (warm Japandi palette, one type family, matched SVG icon set) means new visuals inherit the formatting.
+| ![Executive overview and store pages](assets/page-overview-and-store-demand.png) | ![Product page](assets/page-product-intelligence.png) |
 
 ## Recommendation
 
-These follow from the descriptive data above. They are not tested interventions.
+These follow from patterns in the data. They have not been tested.
 
-- **Treat the branch gap as a transaction-volume question.** Mix and order value are the same everywhere, so merchandising changes will not close it. Look at what drives transaction counts at Paramus and Red Hook: location, opening hours, local marketing.
-- **Staff and stock for the weekend and the 17:00 peak.** A weekend day earns 2.16× a weekday.
-- **Protect the 19 products that make half the revenue.** Watch their availability, and review the bottom 20, which make 8.3% together.
-- **Close the data gaps before the next review:** add cost, promotion flags, customer IDs and visitor counts, so margin, discount impact, repeat purchase and conversion can be measured.
+| Area | Recommended action | Business reason |
+|---|---|---|
+| **Paramus and Red Hook** | Find out what limits the number of orders, such as location or local marketing | Order value and product mix match Long Island City, so they are not the cause |
+| **Staffing and stock** | Plan for weekends and for 17:00 | A weekend day earns more than twice a weekday |
+| **Top products** | Keep the 19 best sellers in stock | They bring half of the revenue |
+| **Weak products** | Review the bottom 20 | Together they bring 8% of revenue |
+| **Data** | Collect cost, promotion, customer and visitor data | Profit, discounts, repeat purchases and conversion cannot be measured today |
 
 ---
 
@@ -81,55 +79,36 @@ These follow from the descriptive data above. They are not tested interventions.
 
 ```mermaid
 flowchart LR
-    A["<b>1. Frame</b><br/>turn 'which branch is best?'<br/>into a testable question"] --> B["<b>2. Test</b><br/>volume or order value?<br/>mix? hours?"]
-    B --> C["<b>3. Pivot</b><br/>branches behave alike,<br/>so look at products and time"]
-    C --> D["<b>4. Choose</b><br/>model and measures,<br/>with their trade-offs"]
-    D --> E["<b>5. Limit</b><br/>leave out what the<br/>data cannot support"]
+    A["<b>18</b> monthly files<br/>+ product and store lists"] --> B["Power Query<br/>clean and combine"]
+    B --> C["Star schema<br/><b>50,200</b> orders"]
+    C --> D["About <b>50</b><br/>DAX measures"]
+    D --> E["<b>3</b> report pages"]
+    A -.->|"Python<br/>recalculation"| P["Figures in<br/>this README"]
 ```
 
-### 1. Frame the problem
+### 1. Business understanding
 
-"Which branch performs best?" has an easy answer: Long Island City. That answer does not say what to do. I split the question into two explanations that lead to different actions:
+**Goal:** give the retailer a report, easy to update every month, that explains why one branch earns more, when customers buy and which products bring the revenue.
 
-- **Customers buy different things or spend more:** the fix is merchandising.
-- **The branch handles more transactions:** the fix is whatever drives volume, and merchandising will not help.
+- "Which branch is best?" has an easy answer: Long Island City. That answer does not say what to do.
+- **Better question:** does it earn more because customers **spend more**, or because it gets **more orders**?
+- The two causes need different actions: change the product range, or bring in more orders.
 
-### 2. Test both explanations
+### 2. Data understanding
 
-Revenue is transactions × average order value, so the gap can be divided between the two.
+- Confirmed that each row is one order with one product, so products bought together cannot be studied.
+- Found that order time is stored as a *time* in the 2025 files and as *text* in the 2026 files.
+- Found 10 products with a second price exactly 15% lower, on 562 orders (3.8% of revenue).
 
-| Gap against Long Island City | Revenue gap | From transaction volume | From order value |
-|---|---|---|---|
-| Paramus | $678,212 | 98.1% | 1.9% |
-| Red Hook | $1,036,273 | 100.0% | 0.0% |
+### 3. Data preparation (Power Query)
 
-Two further checks could have overturned this result, and both supported it. Category mix differs by at most 1.4 percentage points between branches, and the share of transactions in any hour differs by at most 0.8 points.
+- Combined the 18 files with a folder connection.
+- Converted order time to text first and then to time. Automatic detection gives about 16,800 errors.
 
-### 3. Pivot
+### 4. Data modelling and DAX
 
-The branches turned out to be one shop at three sizes, so comparing them further would add little. The useful differences are **which products** earn the money and **when** the stores trade. The report therefore gives a full page to products, and the branch page pairs its scorecards with demand timing.
-
-The report also moved away from its [design plan](docs/dashboard-design-plan.md):
-
-- **Promotion analysis dropped.** Ten products have a second price exactly 15% lower, on 562 lines (3.8% of revenue). With no promotion flag, a promotion cannot be told from a price change, and with no cost field, nothing shows whether it paid.
-- **Drill-through pages replaced by a tooltip.** The product photo and monthly trend appear on hover, so the reader stays on the page.
-
-### 4. Choose a solution, and what each choice costs
-
-| Decision | Alternative | Why this one | Trade-off |
-|---|---|---|---|
-| Star schema | One flat table | Product, store and date filter every measure the same way, and YoY needs a proper date table | More relationships to maintain |
-| Folder connector over 18 files | Append 18 queries by hand | A new month is a refresh, not a rebuild | Every future file must keep the same columns |
-| Force `transaction_time` to text, then parse | Auto-detect the type | The column is *time* in 2025 and *text* in 2026, and auto-detect gives about 16,800 errors | One extra step to maintain |
-| Store `Sales` as a column | Compute it with `SUMX` | Simpler measures | Slightly larger model |
-| Images in their own table, 1:1 with products | Merge into `DIM_product` | Keeps prompts and URLs out of the product dimension | An extra table, and a filter that runs both ways |
-| Median **within each category** | One median for all products | Prices run from $19 to $999, and price and revenue rank almost identically (Spearman 0.90), so one median mostly sorts by price | High and low are relative to a category, so products are not comparable across categories |
-| **Compounded** monthly growth | Average of the growth rates | +20% then −20% is −4%, but the average says 0% | Harder to explain to a non-technical reader |
-| YoY returns "n/a" for 2025 | Leave it blank or 0% | The data covers 18 months, and 0% would read as flat performance | Cards look empty in 2025 |
-
-The category median changes the high or low revenue label of **20 of 80 products**. With one global median, no Lighting product could rank as high, and the median price was $314 in the high group against $69 in the low group. With category medians the gap narrows to $239 against $89.
-
-### 5. Data model
+- Built a star schema: one table of orders, linked to products, stores and dates.
+- Wrote about 50 measures for KPIs, change vs last year, rankings and product segments.
 
 ```mermaid
 erDiagram
@@ -173,36 +152,71 @@ erDiagram
     }
 ```
 
-The grain is one row per transaction: 50,200 rows and 50,200 unique transaction ids. The store key has two names, so the relationship joins `store_id` to `location_id`. Measures sit in `_Measures`, and the report uses 46 of them. Two helper tables are not drawn.
+### 5. Analysis and validation
 
-### Product images
+- **Do customers spend more in the best branch? No.** Order value explains 0% to 2% of the gap.
+- **Does it get more orders? Yes.** Orders explain $665K of the $678K gap to Paramus, and all of the $1,036K gap to Red Hook.
+- **Do branches sell different products? No.** The share of revenue from any category differs by at most 1.4 percentage points.
+- **Are they busy at different hours? No.** The share of orders in any hour differs by at most 0.8 points.
+- **Can the figures be reproduced? Yes.** A Python script recalculates them from the raw files.
 
-The dataset had product names but no pictures. [`scripts/generate_product_images.py`](scripts/generate_product_images.py) generates one image per product with FLUX via the Pollinations API. A shared style block keeps the 80 images consistent, and seeding each request with the product id makes the set repeatable. **The images are AI-generated, not real product photography.**
+### 6. Key decisions and trade-offs
 
-## What the data cannot tell you
+| Stage | Decision | Why | Trade-off |
+|---|---|---|---|
+| Data understanding | **Leave discounts out of the report** | Nothing in the data says whether the lower price was a promotion, and there is no cost to judge whether it paid off. | The report cannot answer questions about discounts. |
+| Data preparation | **Connect to the folder, not to each file** | A new month needs only a refresh. | Every future file must keep the same columns. |
+| Data modelling and DAX | **Judge each product against its own category** | Prices run from $19 to $999, so one threshold for all products mostly separates cheap from expensive. With one threshold, no Lighting product could count as high revenue. A threshold per category changes the result for 20 of 80 products. | "high" in one category cannot be compared with "high" in another. |
+| Data modelling and DAX | **Compound monthly growth instead of averaging it** | +20% and then −20% is a 4% loss, but the average says 0%. | It is harder to explain. |
+| Data modelling and DAX | **Show "n/a" for growth in 2025** | There is no 2024 data, and 0% would look like no growth. | Some cards look empty. |
 
-- **No visitor counts:** the report shows that one branch has more transactions, not why.
-- **No cost field:** no margin or profitability view.
-- **No promotion flag:** price drops are visible, but whether they were promotions is not.
-- **No customer ID:** no repeat-purchase or customer segmentation analysis.
-- **One product per transaction:** what customers buy together cannot be studied.
+### 7. What changed my mind
 
-I left these gaps visible rather than estimate them. The figures in Approach can be recomputed with `python scripts/check_readme_figures.py`.
+- **From branches to products and timing.** The branches turned out to be one shop in three sizes. The useful differences are which products sell and when, so the report gives them more space.
+- **From extra pages to a tooltip.** The plan had separate detail pages. A tooltip shows a product's photo and trend without leaving the page.
+
+### 8. Limitations
+
+> [!WARNING]
+> **The report shows that one branch gets more orders, but not why.** There is no data on visitors, marketing or location.
+
+- **No cost data:** profit cannot be measured.
+- **No customer ID:** repeat purchases cannot be measured.
+- **18 months is too short to confirm seasonality,** since only six months appear twice.
+- **The product images are AI-generated,** not real photos. [A script](scripts/generate_product_images.py) creates them with FLUX.
 
 ## Run it
 
+<details>
+<summary>Show the steps</summary>
+
 1. Open `Furniture-Sales-Performance.pbix` in Power BI Desktop (June 2025 or later).
-2. If prompted, repoint the folder source to `data/transactions/` and the three workbooks in `data/`.
-3. To regenerate images: `pip install requests pillow openpyxl`, then `python scripts/generate_product_images.py --help`.
+2. If asked, point the folder source to `data/transactions/` and the three workbooks in `data/`.
+3. To recheck the figures and redraw the chart:
+
+```bash
+pip install pandas openpyxl
+python scripts/check_readme_figures.py
+python scripts/make_charts.py
+```
+
+4. To regenerate the images: `pip install requests pillow openpyxl`, then `python scripts/generate_product_images.py --help`.
+
+</details>
 
 ## Structure
+
+<details>
+<summary>Show the folders</summary>
 
 ```text
 powerbi-furniture-store-performance/
 ├── Furniture-Sales-Performance.pbix
 ├── Furniture-Sales-Performance.vpax     # model export (tables, measures)
 ├── data/                                # 18 monthly files + product / store / image workbooks
-├── scripts/                             # FLUX image generator, README figure check, palette.txt
-├── assets/                              # GIF, page PNGs, report PDF, generated product images, icons
-└── docs/                                # design plan, Maven entry, technique inventory
+├── scripts/                             # figure check, chart, image generator
+├── assets/                              # GIF, page images, report PDF, product images, icons
+└── docs/                                # design plan and notes
 ```
+
+</details>

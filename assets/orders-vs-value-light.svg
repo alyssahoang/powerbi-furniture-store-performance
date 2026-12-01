@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" width="960" height="290" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Branches differ in the number of orders, not in what each order is worth</title>
+<rect width="960" height="290" fill="#ffffff"/>
+<text x="24" y="38" font-size="22" font-weight="600" fill="#191919">Branches differ in the number of orders, not in what each order is worth</text>
+<text x="24" y="62" font-size="15" fill="#666666">Revenue = number of orders × average order value. January 2025 to June 2026</text>
+<text x="180" y="104" font-size="15" font-weight="600" fill="#191919">Number of orders</text>
+<line x1="180" y1="120" x2="180" y2="260" stroke="#b8bec6"/>
+<text x="166" y="155.0" font-size="15" text-anchor="end" fill="#191919">Long Island City</text>
+<path d="M180,139.0 H465.7 Q469.7,139.0 469.7,143.0 V157.0 Q469.7,161.0 465.7,161.0 H180 Z" fill="#257de0"/>
+<text x="479.7" y="155.0" font-size="15" fill="#191919">19,976</text>
+<text x="166" y="199.0" font-size="15" text-anchor="end" fill="#191919">Paramus</text>
+<path d="M180,183.0 H410.4 Q414.4,183.0 414.4,187.0 V201.0 Q414.4,205.0 410.4,205.0 H180 Z" fill="#257de0"/>
+<text x="424.4" y="199.0" font-size="15" fill="#191919">16,168</text>
+<text x="166" y="243.0" font-size="15" text-anchor="end" fill="#191919">Red Hook</text>
+<path d="M180,227.0 H379.8 Q383.8,227.0 383.8,231.0 V245.0 Q383.8,249.0 379.8,249.0 H180 Z" fill="#257de0"/>
+<text x="393.8" y="243.0" font-size="15" fill="#191919">14,056</text>
+<text x="600" y="104" font-size="15" font-weight="600" fill="#191919">Average order value</text>
+<line x1="600" y1="120" x2="600" y2="260" stroke="#b8bec6"/>
+<path d="M600,139.0 H839.2 Q843.2,139.0 843.2,143.0 V157.0 Q843.2,161.0 839.2,161.0 H600 Z" fill="#257de0"/>
+<text x="853.2" y="155.0" font-size="15" fill="#191919">$175.07</text>
+<path d="M600,183.0 H838.2 Q842.2,183.0 842.2,187.0 V201.0 Q842.2,205.0 838.2,205.0 H600 Z" fill="#257de0"/>
+<text x="852.2" y="199.0" font-size="15" fill="#191919">$174.36</text>
+<path d="M600,227.0 H839.2 Q843.2,227.0 843.2,231.0 V245.0 Q843.2,249.0 839.2,249.0 H600 Z" fill="#257de0"/>
+<text x="853.2" y="243.0" font-size="15" fill="#191919">$175.08</text>
+</svg>
